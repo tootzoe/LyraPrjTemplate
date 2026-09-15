@@ -2,8 +2,8 @@
 # modify this two folder location to fit your environment
 #
 ##
-#UESRCROOT = "C:/UnrealEngine/Engine/Source"
-UESRCROOT = "/Users/zoezoe/UnrealEngine/Engine/Source"
+UESRCROOT = "C:/UnrealEngine/Engine/Source"
+#UESRCROOT = "/Users/zoezoe/UnrealEngine/Engine/Source"
 WINKITSROOT = "C:/Program Files (x86)/Windows Kits/10"
 #
 INCLUDEPATH += $$WINKITSROOT/include/10.0.22621.0/ucrt
@@ -144,7 +144,10 @@ INCLUDEPATH += $$UESRCROOT/Runtime/LevelSequence/Public
 INCLUDEPATH += $$UESRCROOT/Runtime/LiveLinkAnimationCore/Public
 INCLUDEPATH += $$UESRCROOT/Runtime/LiveLinkInterface/Public
 INCLUDEPATH += $$UESRCROOT/Runtime/LiveLinkMessageBusFramework/Public
-INCLUDEPATH += $$UESRCROOT/Runtime/MassEntity/Public
+INCLUDEPATH += $$UESRCROOT/Runtime/Mass/MassEngine/Public
+INCLUDEPATH += $$UESRCROOT/Runtime/Mass/MassCore/Public
+INCLUDEPATH += $$UESRCROOT/Runtime/Mass/MassDeveloper/Public
+INCLUDEPATH += $$UESRCROOT/Runtime/Mass/MassSignals/Public
 INCLUDEPATH += $$UESRCROOT/Runtime/MathCore/Public
 INCLUDEPATH += $$UESRCROOT/Runtime/Media/Public
 INCLUDEPATH += $$UESRCROOT/Runtime/MediaAssets/Public
@@ -346,12 +349,11 @@ INCLUDEPATH += $$UESRCROOT/../Plugins/VirtualProduction/DMX/DMXProtocol/Source/D
 ## Gameplay
 INCLUDEPATH += $$UESRCROOT/../Plugins/Runtime/GameplayStateTree/Source/GameplayStateTreeModule/Public
 INCLUDEPATH += $$UESRCROOT/../Plugins/Runtime/StateTree/Source/StateTreeModule/Public
-##
-## Animation
-INCLUDEPATH += $$UESRCROOT/../Plugins/Animation/ControlRig/Source/ControlRig/Public
-
 ## Pager2D
 INCLUDEPATH += $$UESRCROOT/../Plugins/2D/Paper2D/Source/Paper2D/Classes
+## Mass
+INCLUDEPATH += $$UESRCROOT/../Plugins/Runtime/MassGameplay/Source/MassSpawner/Public
+
 
 
 ## if have problem , try to use 'Intermediate' folder files
