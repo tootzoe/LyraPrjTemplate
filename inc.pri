@@ -144,6 +144,7 @@ INCLUDEPATH += $$UESRCROOT/Runtime/LevelSequence/Public
 INCLUDEPATH += $$UESRCROOT/Runtime/LiveLinkAnimationCore/Public
 INCLUDEPATH += $$UESRCROOT/Runtime/LiveLinkInterface/Public
 INCLUDEPATH += $$UESRCROOT/Runtime/LiveLinkMessageBusFramework/Public
+INCLUDEPATH += $$UESRCROOT/Runtime/MassEntity/Public
 INCLUDEPATH += $$UESRCROOT/Runtime/Mass/MassEngine/Public
 INCLUDEPATH += $$UESRCROOT/Runtime/Mass/MassCore/Public
 INCLUDEPATH += $$UESRCROOT/Runtime/Mass/MassDeveloper/Public
