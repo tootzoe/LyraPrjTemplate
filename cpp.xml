@@ -258,6 +258,7 @@ default:
 
 
 
+<snippet group="C++" trigger="DrawDebug" id="UE_DrawDebugArrow" complement="Arrow"> DrawDebugDirectionalArrow(GetWorld(), FVector(0.f, 0.f, 0.f), FVector(10.f, 10.f, 10.f), 1.f, FColor::Cyan);</snippet>
 <snippet group="C++" trigger="DrawDebug" id="UE_DrawDebugPoint" complement="Point"> DrawDebugPoint(GetWorld(), FVector(0.f, 0.f, 0.f), 10.f, FColor::Cyan, true);</snippet>
 <snippet group="C++" trigger="DrawDebug" id="UE_DrawDebugBox" complement="Box">DrawDebugBox(GetWorld(), FVector(0.f, 0.f, 0.f), FVector(200.f, 400.f ,300.f), FColor::Red , false, 99.f ,0 , 4.f );</snippet>
 <snippet group="C++" trigger="DrawDebug" id="UE_DrawDebugLine" complement="Line">DrawDebugLine(GetWorld(),FVector(0.f, 0.f, 0.f), FVector(200.f, 400.f, 300.f), FColor::Green, true, -1.f, 0, 2.f);</snippet>

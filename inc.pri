@@ -353,7 +353,27 @@ INCLUDEPATH += $$UESRCROOT/../Plugins/Runtime/StateTree/Source/StateTreeModule/P
 ## Pager2D
 INCLUDEPATH += $$UESRCROOT/../Plugins/2D/Paper2D/Source/Paper2D/Classes
 ## Mass
+INCLUDEPATH += $$UESRCROOT/../Plugins/Runtime/MassGameplay/Source/MassActors/Public
+INCLUDEPATH += $$UESRCROOT/../Plugins/Runtime/MassGameplay/Source/MassCharacterTrajectory/Public
+INCLUDEPATH += $$UESRCROOT/../Plugins/Runtime/MassGameplay/Source/MassCommon/Public
+INCLUDEPATH += $$UESRCROOT/../Plugins/Runtime/MassGameplay/Source/MassEQS/Public
+INCLUDEPATH += $$UESRCROOT/../Plugins/Runtime/MassGameplay/Source/MassGameplayDebug/Public
+INCLUDEPATH += $$UESRCROOT/../Plugins/Runtime/MassGameplay/Source/MassGameplayEditor/Public
+INCLUDEPATH += $$UESRCROOT/../Plugins/Runtime/MassGameplay/Source/MassGameplayExternalTraits/Public
+INCLUDEPATH += $$UESRCROOT/../Plugins/Runtime/MassGameplay/Source/MassGameplayTestSuite/Public
+INCLUDEPATH += $$UESRCROOT/../Plugins/Runtime/MassGameplay/Source/MassLOD/Public
+INCLUDEPATH += $$UESRCROOT/../Plugins/Runtime/MassGameplay/Source/MassMovement/Public
+INCLUDEPATH += $$UESRCROOT/../Plugins/Runtime/MassGameplay/Source/MassMovementEditor/Public
+INCLUDEPATH += $$UESRCROOT/../Plugins/Runtime/MassGameplay/Source/MassNetwork/Public
+INCLUDEPATH += $$UESRCROOT/../Plugins/Runtime/MassGameplay/Source/MassReplication/Public
+INCLUDEPATH += $$UESRCROOT/../Plugins/Runtime/MassGameplay/Source/MassRepresentation/Public
+INCLUDEPATH += $$UESRCROOT/../Plugins/Runtime/MassGameplay/Source/MassSimulation/Public
+INCLUDEPATH += $$UESRCROOT/../Plugins/Runtime/MassGameplay/Source/MassSmartObjects/Public
 INCLUDEPATH += $$UESRCROOT/../Plugins/Runtime/MassGameplay/Source/MassSpawner/Public
+
+
+
+
 
 
 
