@@ -3,9 +3,12 @@ setlocal
 
 ::  Change this UE ROOT folder according to your environment
 SET UE_FOLDER=C:/UnrealEngine
+SET UE_EDITOR=%UE_FOLDER%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe
 SET PROJECT=%~dp0
 
-echo "++++++++========= Ver: 2026-07-22 ===++++++++++++++"
+
+
+echo "++++++++========= Ver: 2026-09-24 ===++++++++++++++"
 echo  Current Dir:  %PROJECT%
 echo  UE_FOLDER Dir:  %UE_FOLDER%
 echo "++++++++=============================++++++++++++++"
@@ -47,30 +50,30 @@ IF /I "%1" == "gen" goto :GEN_MSVC_SLN
 IF /I "%1" == "clr" goto :CLEAN_UE_PRJ
 
 echo :: Win64 dev
-echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4 -utf8output -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_FOLDER%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" -platform=Win64 -SkipCookingErrorSummary  -SkipcookingEditorContent -build -cook -stage -package -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -createreleaseversion="win64_1.0" -archive -archivedirectory="%PROJECT%tootbd/BaseRelease"
+echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4 -utf8output -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_EDITOR%" -platform=Win64 -SkipCookingErrorSummary  -SkipcookingEditorContent -build -cook -stage -package -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -createreleaseversion="win64_1.0" -archive -archivedirectory="%PROJECT%tootbd/BaseRelease"
 echo:
 echo ::  Win64 shipping
-echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4 -utf8output -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_FOLDER%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" -platform=Win64 -SkipCookingErrorSummary  -SkipcookingEditorContent -build -cook -stage -package -pak -iostore -compressed -prereqs -distribution  -clientconfig=Shipping -nodebuginfo -nocompile -nocompileuat -createreleaseversion="win64_1.0" -archive -archivedirectory="%PROJECT%tootbd/BaseReleaseShipping"
+echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4 -utf8output -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_EDITOR%" -platform=Win64 -SkipCookingErrorSummary  -SkipcookingEditorContent -build -cook -stage -package -pak -iostore -compressed -prereqs -distribution  -clientconfig=Shipping -nodebuginfo -nocompile -nocompileuat -createreleaseversion="win64_1.0" -archive -archivedirectory="%PROJECT%tootbd/BaseReleaseShipping"
 
 echo:
 
 SET AND_FLAVOR=ASTC
 echo :: Android dev , flavor=%AND_FLAVOR%
-echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4 -utf8output -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_FOLDER%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" -platform=Android -cookflavor=%AND_FLAVOR% -SkipCookingErrorSummary -build -cook -stage -package -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat  -SkipcookingEditorContent -createreleaseversion="and_1.0" -archive -archivedirectory="%PROJECT%tootbd/BaseRelease"
+echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4 -utf8output -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_EDITOR%" -platform=Android -cookflavor=%AND_FLAVOR% -SkipCookingErrorSummary -build -cook -stage -package -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat  -SkipcookingEditorContent -createreleaseversion="and_1.0" -archive -archivedirectory="%PROJECT%tootbd/BaseRelease"
 echo:
 echo ::  Android shipping , flavor=%AND_FLAVOR%
-echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4 -utf8output -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_FOLDER%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" -platform=Android -cookflavor=%AND_FLAVOR% -SkipCookingErrorSummary -build -cook -stage -package -pak -iostore -compressed -prereqs -distribution -clientconfig=Shipping -nodebuginfo -nocompile -nocompileuat -SkipcookingEditorContent -createreleaseversion="and_1.0" -archive -archivedirectory="%PROJECT%tootbd/BaseReleaseShipping"
+echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4 -utf8output -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_EDITOR%" -platform=Android -cookflavor=%AND_FLAVOR% -SkipCookingErrorSummary -build -cook -stage -package -pak -iostore -compressed -prereqs -distribution -clientconfig=Shipping -nodebuginfo -nocompile -nocompileuat -SkipcookingEditorContent -createreleaseversion="and_1.0" -archive -archivedirectory="%PROJECT%tootbd/BaseReleaseShipping"
 
 echo:
 
 
 echo :: Win64 modular DLC pak   [dev ,  replace arg: -dlcname=yourPluginModularName]
-echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4 -utf8output -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_FOLDER%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" -platform=Win64 -SkipCookingErrorSummary  -SkipcookingEditorContent  -cook -stage -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -basedonreleaseversion="win64_1.0" -dlcname=Roma
+echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4 -utf8output -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_EDITOR%" -platform=Win64 -SkipCookingErrorSummary  -SkipcookingEditorContent  -cook -stage -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -basedonreleaseversion="win64_1.0" -dlcname=Roma
 
 echo:
 
 echo :: Android modular DLC pak   [dev , flavor=%AND_FLAVOR% , replace arg: -dlcname=yourPluginModularName]
-echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4 -utf8output -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_FOLDER%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" -platform=Android -cookflavor=%AND_FLAVOR% -SkipCookingErrorSummary  -SkipcookingEditorContent  -cook -stage -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -basedonreleaseversion="and_1.0" -dlcname=Roma
+echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4 -utf8output -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_EDITOR%" -platform=Android -cookflavor=%AND_FLAVOR% -SkipCookingErrorSummary  -SkipcookingEditorContent  -cook -stage -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -basedonreleaseversion="and_1.0" -dlcname=Roma
 
 echo:
 
@@ -85,6 +88,13 @@ echo "          tootbd/BaseRelease/Windows/%PRJNAME%.exe  -log -WINDOWED -ResX=1
 
 echo:
 
+echo :: Run Commandlet
+echo %UE_EDITOR% "%PRJNAMEPATH%" -run=CmdLet -p1 -p2
+
+
+echo:
+
+
 
 IF NOT DEFINED TARGETNAME goto :NO_TARGET
 
@@ -97,6 +107,21 @@ ECHO:
 ECHO %ZOESTR%
 ECHO:
 ECHO:
+
+
+
+
+SET CONFFILE="%PROJECT%Config\DefaultEngine.ini"
+
+findstr   /c:"DefaultGraphicsRHI=DefaultGraphicsRHI_DX11" %CONFFILE% >nul
+if %ERRORLEVEL% equ 0   ECHO !!!!!!! Warning !!!! DefaultGraphicsRHI=DefaultGraphicsRHI_DX11 !!!!!!!!!!
+ECHO:
+findstr   /c:"+D3D12TargetedShaderFormats=PCD3D_SM5" %CONFFILE% >nul
+if %ERRORLEVEL% equ 0   ECHO !!!!!!! Warning !!!! +D3D12TargetedShaderFormats=PCD3D_SM5 !!!!!!!!!!
+
+ECHO:
+
+
 goto :DONE
 
 :NO_TARGET
