@@ -430,6 +430,9 @@ INCLUDEPATH += $$UESRCROOT/../Plugins/Runtime/AudioModulation/Source/AudioModula
 ## Metasound
 INCLUDEPATH += $$UESRCROOT/../Plugins/Runtime/Metasound/Source/MetasoundEditor/Public
 INCLUDEPATH += $$UESRCROOT/../Plugins/Runtime/Metasound/Source/MetasoundEngine/Public
+## Water
+INCLUDEPATH += $$UESRCROOT/../Plugins/Experimental/Water/Source/Runtime/Public
+
 
 
 
