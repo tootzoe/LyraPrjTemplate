@@ -66,6 +66,13 @@ fi
 if [[ "$1" == "gen" ]]; then
     echo "::::::::::: Generate (type: game) .xcworkspace for $UPRO_PATHNAME ...."
     sh "$UE_FOLDER"/Engine/Build/BatchFiles/Mac/GenerateProjectFiles.sh -project="$UPRO_PATHNAME" -game
+    echo
+    echo
+    echo
+    echo " ***********  !!!!!!!!  Please ** REMEMBER ** to fix Version string in xcode IDE............ !!!!!!!!!!!"
+    echo
+    echo
+    echo
     exit 0
 fi
 
