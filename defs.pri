@@ -85,6 +85,7 @@ DEFINES += "XAUDIO2_API="
 DEFINES += "USERFEEDBACK_API="
 DEFINES += "COLLECTIONMANAGER_API="
 ##
+DEFINES += ENGINE_MAJOR_VERSION ENGINE_MINOR_VERSION ENGINE_PATCH_VERSION
 ##
 DEFINES += "MinimalAPI" "ShortTooltip" "AllowedClasses" "defaultconfig" "DisplayName"
 DEFINES += "ThisClass" "EditorPerProjectUserSettings"

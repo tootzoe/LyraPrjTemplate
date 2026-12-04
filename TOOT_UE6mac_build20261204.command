@@ -8,8 +8,8 @@ UEPRJROOT="$(realpath $UEPRJROOT)"
 UE_EDITOR="$UE_FOLDER/Engine/Binaries/Mac/UnrealEditor-Cmd"
 
 echo
-echo ">>>>>>>>>>  TOOTzoe.com UE5 utility script for MacOS <<<<<<<<<<<"
-echo "++++++++========= Ver: 2026-09-28 ===++++++++++++++"
+echo ">>>>>>>>>>  TOOTzoe.com UE6 utility script for MacOS <<<<<<<<<<<"
+echo "++++++++========= Ver: 2026-12-04 ===++++++++++++++"
 echo "Using UE Root Dir:     $UE_FOLDER"
 echo "Current uproject Dir:  $UEPRJROOT"
 echo "++++++++=============================++++++++++++++"
@@ -102,7 +102,7 @@ public class ${UPRO_BASENAME}Target : TargetRules
         public ${UPRO_BASENAME}Target(TargetInfo Target) : base(Target)
         {
                 Type = TargetType.Game;
-                DefaultBuildSettings = BuildSettingsVersion.V9;
+                DefaultBuildSettings = BuildSettingsVersion.Latest;
                 IncludeOrderVersion = EngineIncludeOrderVersion.Latest;
                 ExtraModuleNames.Add("${UPRO_BASENAME}");
         }
@@ -121,7 +121,7 @@ public class ${UPRO_BASENAME}EditorTarget : TargetRules
         public ${UPRO_BASENAME}EditorTarget( TargetInfo Target) : base(Target)
         {
                 Type = TargetType.Editor;
-                DefaultBuildSettings = BuildSettingsVersion.V9;
+                DefaultBuildSettings = BuildSettingsVersion.Latest;
                 IncludeOrderVersion = EngineIncludeOrderVersion.Latest;
                 ExtraModuleNames.Add("${UPRO_BASENAME}");
         }
@@ -188,13 +188,13 @@ fi
 echo "++++==== UE build "$UPRO_BASENAME"Editor Dlls for: $UPRO_PATHNAME, Target=$TARGETNAME   ====++++"
 echo
 
-/Volumes/UE5/uePrj/AdventureGameTemplate/Saved/StagedBuilds/Mac/AdventureTemplate-Mac-Shipping.app
+/Volumes/UE6/uePrj/AdventureGameTemplate/Saved/StagedBuilds/Mac/AdventureTemplate-Mac-Shipping.app
 
 echo :: Mac dev
-echo $UE_FOLDER/Engine/Build/BatchFiles/RunUAT.command BuildCookRun -nop4  -nocompileeditor -skipbuildeditor -project=\"$UPRO_PATHNAME\" -unrealexe=$UE_EDITOR -platform=Mac -SkipCookingErrorSummary  -SkipcookingEditorContent -build -cook -stage -package -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -createreleaseversion="mac_1.0"
+echo $UE_FOLDER/Engine/Build/BatchFiles/RunUAT.command BuildCookRun -nop4  -nocompileeditor -skipbuildeditor -project=\"$UPRO_PATHNAME\" -unrealexe=$UE_EDITOR -platform=Mac -SkipCookingErrorSummary  -build -cook -stage -package -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -SkipcookingEditorContent  -createreleaseversion="mac_1.0"
 echo
 echo ::  Mac shipping
-echo $UE_FOLDER/Engine/Build/BatchFiles/RunUAT.command BuildCookRun -nop4  -nocompileeditor -skipbuildeditor -project=\"$UPRO_PATHNAME\" -unrealexe=$UE_EDITOR -platform=Mac -SkipCookingErrorSummary  -SkipcookingEditorContent -build -cook -stage -package -pak -iostore -compressed -prereqs -clientconfig=Shipping -nodebuginfo -nocompile -nocompileuat -distribution -createreleaseversion="mac_1.0"
+echo $UE_FOLDER/Engine/Build/BatchFiles/RunUAT.command BuildCookRun -nop4  -nocompileeditor -skipbuildeditor -project=\"$UPRO_PATHNAME\" -unrealexe=$UE_EDITOR -platform=Mac -SkipCookingErrorSummary -build -cook -stage -package -pak -iostore -compressed -prereqs -clientconfig=Shipping -nodebuginfo -nocompile -nocompileuat -distribution -SkipcookingEditorContent  -createreleaseversion="mac_1.0"
 
 echo
 echo ::  Mac Run app [ dev ]
@@ -222,10 +222,10 @@ echo
 
 AND_FLAVOR="ASTC"
 echo :: Android dev , flavor=$AND_FLAVOR   , others flavors : OpenXR , DXT , ETC2 ,  Multi \(combinate all\) ,
-echo $UE_FOLDER/Engine/Build/BatchFiles/RunUAT.command BuildCookRun -nop4  -nocompileeditor -skipbuildeditor -project=\"$UPRO_PATHNAME\" -unrealexe=$UE_EDITOR -platform=Android -cookflavor=$AND_FLAVOR -SkipCookingErrorSummary  -build -cook -stage -package -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -SkipcookingEditorContent  -createreleaseversion="and_1.0" -archive -archivedirectory=\"$UEPRJROOT/tootbd/BaseRelease\"
+echo $UE_FOLDER/Engine/Build/BatchFiles/RunUAT.command BuildCookRun -nop4  -nocompileeditor -skipbuildeditor -project=\"$UPRO_PATHNAME\" -unrealexe=$UE_EDITOR -platform=Android -cookflavor=$AND_FLAVOR -SkipCookingErrorSummary  -build -cook -stage -package -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -archive -archivedirectory=\"$UEPRJROOT/tootbd/DevRelease\" -SkipcookingEditorContent  -createreleaseversion="and_1.0"
 echo
 echo ::  Android shipping , flavor=$AND_FLAVOR
-echo $UE_FOLDER/Engine/Build/BatchFiles/RunUAT.command BuildCookRun -nop4  -nocompileeditor -skipbuildeditor -project=\"$UPRO_PATHNAME\" -unrealexe=$UE_EDITOR -platform=Android -cookflavor=$AND_FLAVOR -SkipCookingErrorSummary  -build -cook -stage -package -pak -iostore -compressed -prereqs -distribution -clientconfig=Shipping -nodebuginfo -nocompile -nocompileuat -SkipcookingEditorContent  -createreleaseversion="and_1.0" -archive -archivedirectory=\"$UEPRJROOT/tootbd/BaseReleaseShipping\"
+echo $UE_FOLDER/Engine/Build/BatchFiles/RunUAT.command BuildCookRun -nop4  -nocompileeditor -skipbuildeditor -project=\"$UPRO_PATHNAME\" -unrealexe=$UE_EDITOR -platform=Android -cookflavor=$AND_FLAVOR -SkipCookingErrorSummary  -build -cook -stage -package -pak -iostore -compressed -prereqs -distribution -clientconfig=Shipping -nodebuginfo -nocompile -nocompileuat -archive -archivedirectory=\"$UEPRJROOT/tootbd/ShippingRelease\" -SkipcookingEditorContent  -createreleaseversion="and_1.0"
 
 echo
 
@@ -236,17 +236,17 @@ echo
 
 
 echo ::Mac modular DLC pak   [dev ,  replace arg: -dlcname=yourPluginModularName]
-echo $UE_FOLDER/Engine/Build/BatchFiles/RunUAT.command BuildCookRun -nop4  -nocompileeditor -skipbuildeditor -project=\"$UPRO_PATHNAME\" -unrealexe=$UE_EDITOR -platform=Mac -SkipCookingErrorSummary  -SkipcookingEditorContent  -cook -stage -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -basedonreleaseversion="mac_1.0" -dlcname=Roma
+echo $UE_FOLDER/Engine/Build/BatchFiles/RunUAT.command BuildCookRun -nop4  -nocompileeditor -skipbuildeditor -project=\"$UPRO_PATHNAME\" -unrealexe=$UE_EDITOR -platform=Mac -SkipCookingErrorSummary  -cook -stage -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -SkipcookingEditorContent  -basedonreleaseversion="mac_1.0" -dlcname=Roma
 
 echo
 
 echo ::iOS modular DLC pak   [dev ,  replace arg: -dlcname=yourPluginModularName]
-echo $UE_FOLDER/Engine/Build/BatchFiles/RunUAT.command BuildCookRun -nop4  -nocompileeditor -skipbuildeditor -project=\"$UPRO_PATHNAME\" -unrealexe=$UE_EDITOR -platform=IOS -SkipCookingErrorSummary  -SkipcookingEditorContent  -cook -stage -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -basedonreleaseversion="ios_1.0" -dlcname=Roma
+echo $UE_FOLDER/Engine/Build/BatchFiles/RunUAT.command BuildCookRun -nop4  -nocompileeditor -skipbuildeditor -project=\"$UPRO_PATHNAME\" -unrealexe=$UE_EDITOR -platform=IOS -SkipCookingErrorSummary -cook -stage -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -SkipcookingEditorContent  -basedonreleaseversion="ios_1.0" -dlcname=Roma
 
 echo
 
 echo ::Android modular DLC pak  [dev , flavor=$AND_FLAVOR ,  replace arg: -dlcname=yourPluginModularName]
-echo $UE_FOLDER/Engine/Build/BatchFiles/RunUAT.command BuildCookRun -nop4  -nocompileeditor -skipbuildeditor -project=\"$UPRO_PATHNAME\" -unrealexe=$UE_EDITOR -platform=Android -cookflavor=ASTC -SkipCookingErrorSummary  -SkipcookingEditorContent  -cook -stage -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -basedonreleaseversion="and_1.0" -dlcname=Roma
+echo $UE_FOLDER/Engine/Build/BatchFiles/RunUAT.command BuildCookRun -nop4  -nocompileeditor -skipbuildeditor -project=\"$UPRO_PATHNAME\" -unrealexe=$UE_EDITOR -platform=Android -cookflavor=ASTC -SkipCookingErrorSummary -cook -stage -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -SkipcookingEditorContent -basedonreleaseversion="and_1.0" -dlcname=Roma
 
 echo
 
@@ -300,7 +300,7 @@ echo
 
 
 
-#########  UE5   build UnrealEditor from source code
+#########  UE6   build UnrealEditor from source code
 # ./Engine/Build/BatchFiles/Mac/Build.sh UnrealEditor Mac Development
 
 

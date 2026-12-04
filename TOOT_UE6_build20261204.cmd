@@ -8,7 +8,7 @@ SET PROJECT=%~dp0
 
 
 
-echo "++++++++========= Ver: 2026-09-24 ===++++++++++++++"
+echo "++++++++========= Ver: 2026-12-04 ===++++++++++++++"
 echo  Current Dir:  %PROJECT%
 echo  UE_FOLDER Dir:  %UE_FOLDER%
 echo "++++++++=============================++++++++++++++"
@@ -50,30 +50,30 @@ IF /I "%1" == "gen" goto :GEN_MSVC_SLN
 IF /I "%1" == "clr" goto :CLEAN_UE_PRJ
 
 echo :: Win64 dev
-echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4 -utf8output -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_EDITOR%" -platform=Win64 -SkipCookingErrorSummary  -SkipcookingEditorContent -build -cook -stage -package -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -createreleaseversion="win64_1.0" -archive -archivedirectory="%PROJECT%tootbd/BaseRelease"
+echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4  -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_EDITOR%" -platform=Win64 -SkipCookingErrorSummary -build -cook -stage -package -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -archive -archivedirectory="%PROJECT%tootbd/DevRelease" -SkipcookingEditorContent -createreleaseversion="win64_1.0"
 echo:
 echo ::  Win64 shipping
-echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4 -utf8output -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_EDITOR%" -platform=Win64 -SkipCookingErrorSummary  -SkipcookingEditorContent -build -cook -stage -package -pak -iostore -compressed -prereqs -distribution  -clientconfig=Shipping -nodebuginfo -nocompile -nocompileuat -createreleaseversion="win64_1.0" -archive -archivedirectory="%PROJECT%tootbd/BaseReleaseShipping"
+echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4  -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_EDITOR%" -platform=Win64 -SkipCookingErrorSummary -build -cook -stage -package -pak -iostore -compressed -prereqs -distribution  -clientconfig=Shipping -nodebuginfo -nocompile -nocompileuat -archive -archivedirectory="%PROJECT%tootbd/ShippingRelease" -SkipcookingEditorContent -createreleaseversion="win64_1.0"
 
 echo:
 
 SET AND_FLAVOR=ASTC
 echo :: Android dev , flavor=%AND_FLAVOR%
-echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4 -utf8output -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_EDITOR%" -platform=Android -cookflavor=%AND_FLAVOR% -SkipCookingErrorSummary -build -cook -stage -package -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat  -SkipcookingEditorContent -createreleaseversion="and_1.0" -archive -archivedirectory="%PROJECT%tootbd/BaseRelease"
+echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4  -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_EDITOR%" -platform=Android -cookflavor=%AND_FLAVOR% -SkipCookingErrorSummary -build -cook -stage -package -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -archive -archivedirectory="%PROJECT%tootbd/DevRelease" -createreleaseversion="and_1.0"  -SkipcookingEditorContent
 echo:
 echo ::  Android shipping , flavor=%AND_FLAVOR%
-echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4 -utf8output -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_EDITOR%" -platform=Android -cookflavor=%AND_FLAVOR% -SkipCookingErrorSummary -build -cook -stage -package -pak -iostore -compressed -prereqs -distribution -clientconfig=Shipping -nodebuginfo -nocompile -nocompileuat -SkipcookingEditorContent -createreleaseversion="and_1.0" -archive -archivedirectory="%PROJECT%tootbd/BaseReleaseShipping"
+echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4  -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_EDITOR%" -platform=Android -cookflavor=%AND_FLAVOR% -SkipCookingErrorSummary -build -cook -stage -package -pak -iostore -compressed -prereqs -distribution -clientconfig=Shipping -nodebuginfo -nocompile -nocompileuat -archive -archivedirectory="%PROJECT%tootbd/ShippingRelease" -SkipcookingEditorContent -createreleaseversion="and_1.0"
 
 echo:
 
 
 echo :: Win64 modular DLC pak   [dev ,  replace arg: -dlcname=yourPluginModularName]
-echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4 -utf8output -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_EDITOR%" -platform=Win64 -SkipCookingErrorSummary  -SkipcookingEditorContent  -cook -stage -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -basedonreleaseversion="win64_1.0" -dlcname=Roma
+echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4  -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_EDITOR%" -platform=Win64 -SkipCookingErrorSummary -cook -stage -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -SkipcookingEditorContent -basedonreleaseversion="win64_1.0" -dlcname=Roma
 
 echo:
 
 echo :: Android modular DLC pak   [dev , flavor=%AND_FLAVOR% , replace arg: -dlcname=yourPluginModularName]
-echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4 -utf8output -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_EDITOR%" -platform=Android -cookflavor=%AND_FLAVOR% -SkipCookingErrorSummary  -SkipcookingEditorContent  -cook -stage -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -basedonreleaseversion="and_1.0" -dlcname=Roma
+echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4  -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_EDITOR%" -platform=Android -cookflavor=%AND_FLAVOR% -cook -stage -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -SkipcookingEditorContent -basedonreleaseversion="and_1.0" -dlcname=Roma
 
 echo:
 
@@ -163,7 +163,7 @@ echo { >> %TMP_FILE%
 echo         public %PRJNAME%Target(TargetInfo Target) : base(Target) >> %TMP_FILE%
 echo         { >> %TMP_FILE%
 echo                 Type = TargetType.Game; >> %TMP_FILE%
-echo                 DefaultBuildSettings = BuildSettingsVersion.V9; >> %TMP_FILE%
+echo                 DefaultBuildSettings = BuildSettingsVersion.Latest; >> %TMP_FILE%
 echo                 IncludeOrderVersion = EngineIncludeOrderVersion.Latest; >> %TMP_FILE%
 echo                 ExtraModuleNames.Add("%PRJNAME%"); >> %TMP_FILE%
 echo         } >> %TMP_FILE%
@@ -182,7 +182,7 @@ echo { >> %TMP_FILE%
 echo         public %PRJNAME%EditorTarget( TargetInfo Target) : base(Target) >> %TMP_FILE%
 echo         { >> %TMP_FILE%
 echo                 Type = TargetType.Editor; >> %TMP_FILE%
-echo                 DefaultBuildSettings = BuildSettingsVersion.V9; >> %TMP_FILE%
+echo                 DefaultBuildSettings = BuildSettingsVersion.Latest; >> %TMP_FILE%
 echo                 IncludeOrderVersion = EngineIncludeOrderVersion.Latest; >> %TMP_FILE%
 echo                 ExtraModuleNames.Add("%PRJNAME%"); >> %TMP_FILE%
 echo         } >> %TMP_FILE%
