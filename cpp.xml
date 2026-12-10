@@ -213,9 +213,9 @@ default:
 <snippet group="C++" trigger="Q_PROPERTY" id="cpp_q_property" complement="(type name READ name WRITE setName NOTIFY nameChanged FINAL)">Q_PROPERTY($type$ $name$ READ $name$ WRITE set$name:c$ NOTIFY $name$Changed FINAL)</snippet>
 
 
-<snippet group="C++" trigger="TEXT" id="UE_TEXT" complement="">TEXT("$TXT$")</snippet>
-<snippet group="C++" trigger="UE_LOG" id="UE_LOG" complement="">UE_LOG($LogTemp$, $Warning$, TEXT("$msg$....%hs") , __func__);</snippet>
-<snippet group="C++" trigger="UE_CLOG" id="UE_CLOG" complement="">UE_CLOG($Cond$ == true , $LogTemp$, Warning, TEXT("$msg$....%hs") , __func__);</snippet>
+<snippet group="C++" trigger="TEXT" id="UE_TEXT" complement="">UTF8TEXT("$TXT$")</snippet>
+<snippet group="C++" trigger="UE_LOGF" id="UE_LOGF" complement="">UE_LOGF($LogTemp$, $Warning$, UTF8TEXT("$msg$....%hs") , __func__);</snippet>
+<snippet group="C++" trigger="UE_CLOGF" id="UE_CLOGF" complement="">UE_CLOGF($Cond$ == true , $LogTemp$, Warning, UTF8TEXT("$msg$....%hs") , __func__);</snippet>
 <snippet group="C++" trigger="Print" id="UE_PRINT_SCR" complement="On Screen">if( GEngine ){
     GEngine->AddOnScreenDebugMessage(-1, 16.f, FColor::$Cyan$, FString::Printf(TEXT("$%hs....$") , $__func__$) );
 }</snippet>
