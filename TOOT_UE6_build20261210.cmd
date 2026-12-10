@@ -8,7 +8,7 @@ SET PROJECT=%~dp0
 
 
 
-echo "++++++++========= Ver: 2026-12-04 ===++++++++++++++"
+echo "++++++++========= Ver: 2026-12-10 ===++++++++++++++"
 echo  Current Dir:  %PROJECT%
 echo  UE_FOLDER Dir:  %UE_FOLDER%
 echo "++++++++=============================++++++++++++++"
@@ -252,9 +252,9 @@ EXIT /b 0
 ::
 
 :GEN_MSVC_SLN
-echo >>>>>>>>> Generate MSVC solution ...... Start......
+echo ">>>>>>>>> Generate MSVC solution ...... Start......"
 
-call %UE_FOLDER%/Engine/Build/BatchFiles/Mac/GenerateProjectFiles.bat -project="%PRJNAMEPATH%" -game
+call %UE_FOLDER%/Engine/Build/BatchFiles/GenerateProjectFiles.bat -project="%PRJNAMEPATH%" -game
 
 
 if %ERRORLEVEL% NEQ 0   pause
