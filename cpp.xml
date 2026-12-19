@@ -320,6 +320,29 @@ private:
 };
 </snippet>
 
+<snippet group="C++" trigger="UInterface" id="UE_UInterface" complement="header">
+/** Interface  usage */
+UINTERFACE()
+class U$My$Interface : public UInterface
+{
+        GENERATED_UINTERFACE_BODY()
+};
+
+class I$My$Interface
+{
+        GENERATED_IINTERFACE_BODY()
+
+        /** UFUNCTION sample */
+        UFUNCTION(BlueprintNativeEvent)
+        bool On$Func01$();
+
+       /** Normal c++ Interface sample */
+        virtual uint8 $GetValueFunc$() const = 0;
+
+};
+</snippet>
+
+
 <snippet group="C++" trigger="AActor" id="UE_AActorSubClz" complement="actor header">
 #pragma once
 

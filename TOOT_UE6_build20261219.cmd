@@ -8,11 +8,12 @@ SET PROJECT=%~dp0
 
 
 
-echo "++++++++========= Ver: 2026-12-10 ===++++++++++++++"
+echo "++++++++========= Ver: 2026-12-19 ===++++++++++++++"
 echo  Current Dir:  %PROJECT%
 echo  UE_FOLDER Dir:  %UE_FOLDER%
 echo "++++++++=============================++++++++++++++"
 echo:
+
 
 
 ::  if exist "Source/*Editor.Target.cs" goto :init
@@ -35,6 +36,7 @@ IF EXIST Source\*Editor.Target.cs  FOR /f %%F in ('dir /b Source\*Editor.Target.
 echo Project Pathname: %PRJNAMEPATH%
 echo Project Name: %PRJNAME%
 IF DEFINED TARGETNAME echo Editor Target: %TARGETNAME%
+IF DEFINED TARGETNAME echo Game Target:   %TARGETNAME:~0,-6%
 echo:
 
 echo "++++==== UE build UnrealEditor Dlls for:  %PRJNAME%.uproject, Target=%TARGETNAME%   ====++++"
@@ -78,7 +80,7 @@ echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4 
 echo:
 
 echo :: Run Android  , flavor=%AND_FLAVOR%
-echo   cmd.exe /c "chdir /d %~dp0tootbd\BaseRelease\Android_%AND_FLAVOR% && Install_%PRJNAME%-arm64.bat"
+echo   cmd.exe /c "chdir /d %~dp0tootbd\DevRelease\Android_%AND_FLAVOR% && Install_%TARGETNAME:~0,-6%-arm64.bat"
 
 echo:
 
