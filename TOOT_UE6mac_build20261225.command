@@ -9,7 +9,7 @@ UE_EDITOR="$UE_FOLDER/Engine/Binaries/Mac/UnrealEditor-Cmd"
 
 echo
 echo ">>>>>>>>>>  TOOTzoe.com UE6 utility script for MacOS <<<<<<<<<<<"
-echo "++++++++========= Ver: 2026-12-04 ===++++++++++++++"
+echo "++++++++========= Ver: 2026-12-25 ===++++++++++++++"
 echo "Using UE Root Dir:     $UE_FOLDER"
 echo "Current uproject Dir:  $UEPRJROOT"
 echo "++++++++=============================++++++++++++++"
@@ -205,10 +205,10 @@ echo
 
 
 echo :: iOS dev
-echo $UE_FOLDER/Engine/Build/BatchFiles/RunUAT.command BuildCookRun -nop4  -nocompileeditor -skipbuildeditor -project=\"$UPRO_PATHNAME\" -unrealexe=$UE_EDITOR -platform=IOS -SkipCookingErrorSummary -build -cook -stage -package -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -SkipcookingEditorContent  -createreleaseversion="ios_1.0"
+echo $UE_FOLDER/Engine/Build/BatchFiles/RunUAT.command BuildCookRun -nop4  -nocompileeditor -skipbuildeditor -project=\"$UPRO_PATHNAME\" -unrealexe=$UE_EDITOR -platform=IOS -SkipCookingErrorSummary -build -cook -stage -package -pak -iostore -zenStore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -SkipcookingEditorContent  -createreleaseversion="ios_1.0"
 echo
 echo ::  iOS shipping
-echo $UE_FOLDER/Engine/Build/BatchFiles/RunUAT.command BuildCookRun -nop4  -nocompileeditor -skipbuildeditor -project=\"$UPRO_PATHNAME\" -unrealexe=$UE_EDITOR -platform=IOS -SkipCookingErrorSummary -build -cook -stage -package -pak -iostore -compressed -prereqs -clientconfig=Shipping -nodebuginfo -nocompile -nocompileuat -distribution -SkipcookingEditorContent  -createreleaseversion="ios_1.0"
+echo $UE_FOLDER/Engine/Build/BatchFiles/RunUAT.command BuildCookRun -nop4  -nocompileeditor -skipbuildeditor -project=\"$UPRO_PATHNAME\" -unrealexe=$UE_EDITOR -platform=IOS -SkipCookingErrorSummary -build -cook -stage -package -pak -iostore -zenStore -compressed -prereqs -clientconfig=Shipping -nodebuginfo -nocompile -nocompileuat -distribution -SkipcookingEditorContent  -createreleaseversion="ios_1.0"
 echo
 echo ::  iOS Archive
 echo  xcodebuild archive -workspace \"$UEPRJROOT/$UPRO_BASENAME \(IOS\).xcworkspace\" -scheme $UPRO_BASENAME -configuration Release -destination 'generic/platform=iOS'  -archivePath \"tootbd/IOS/$UPRO_BASENAME\"
