@@ -272,6 +272,8 @@ else
 #sh "$UE_FOLDER"/Engine/Build/BatchFiles/Mac/Build.sh -Target="$TARGETNAME Mac Development" -project="$UPRO_PATHNAME" -WaitMutex  -architecture=x64
 echo "........ Build Game Primary Modular by this cmd...."
 echo
+echo "         ==== Cook game assets here, XCode dosen't cook assets for you....===="
+echo
 ##  Apple silicon ??
 #  sh "$UE_FOLDER"/Engine/Build/BatchFiles/Mac/Build.sh -Target="$TARGETNAME Mac Development -TargetType=Editor -Progress -NoEngineChanges" -project="$UPRO_PATHNAME"   --  -nocompileuat -nop4  -nocompileeditor -skipbuildeditor  -unrealexe=$UE_EDITOR
 echo $UE_FOLDER/Engine/Build/BatchFiles/Mac/Build.sh -Target="$TARGETNAME Mac Development -TargetType=Editor -Progress" -project="$UPRO_PATHNAME"   --  -nocompileuat -nop4  -nocompileeditor -skipbuildeditor -unrealexe=$UE_EDITOR
