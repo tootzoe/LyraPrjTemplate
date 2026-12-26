@@ -8,7 +8,7 @@ SET PROJECT=%~dp0
 
 
 
-echo "++++++++========= Ver: 2026-12-19 ===++++++++++++++"
+echo "++++++++========= Ver: 2026-12-26 ===++++++++++++++"
 echo  Current Dir:  %PROJECT%
 echo  UE_FOLDER Dir:  %UE_FOLDER%
 echo "++++++++=============================++++++++++++++"
@@ -51,6 +51,7 @@ IF /I "%1" == "cpp" goto :CREATE_EMPTY_MODULAR
 IF /I "%1" == "gen" goto :GEN_MSVC_SLN
 IF /I "%1" == "clr" goto :CLEAN_UE_PRJ
 
+
 echo :: Win64 dev
 echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4  -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_EDITOR%" -platform=Win64 -SkipCookingErrorSummary -build -cook -stage -package -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -archive -archivedirectory="%PROJECT%tootbd/DevRelease" -SkipcookingEditorContent -createreleaseversion="win64_1.0"
 echo:
@@ -61,7 +62,7 @@ echo:
 
 SET AND_FLAVOR=ASTC
 echo :: Android dev , flavor=%AND_FLAVOR%
-echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4  -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_EDITOR%" -platform=Android -cookflavor=%AND_FLAVOR% -SkipCookingErrorSummary -build -cook -stage -package -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat -archive -archivedirectory="%PROJECT%tootbd/DevRelease" -createreleaseversion="and_1.0"  -SkipcookingEditorContent
+echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4  -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_EDITOR%" -platform=Android -cookflavor=%AND_FLAVOR% -SkipCookingErrorSummary -build -cook -stage -package -pak -iostore -compressed -prereqs -clientconfig=Development -nocompile -nocompileuat     -ForceDontBundleLibrariesInAPK=true -archive -archivedirectory="%PROJECT%tootbd/DevRelease" -createreleaseversion="and_1.0"  -SkipcookingEditorContent
 echo:
 echo ::  Android shipping , flavor=%AND_FLAVOR%
 echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4  -nocompileeditor -skipbuildeditor -project="%PRJNAMEPATH%" -unrealexe="%UE_EDITOR%" -platform=Android -cookflavor=%AND_FLAVOR% -SkipCookingErrorSummary -build -cook -stage -package -pak -iostore -compressed -prereqs -distribution -clientconfig=Shipping -nodebuginfo -nocompile -nocompileuat -archive -archivedirectory="%PROJECT%tootbd/ShippingRelease" -SkipcookingEditorContent -createreleaseversion="and_1.0"
@@ -80,7 +81,11 @@ echo %UE_FOLDER%/Engine/Build/BatchFiles/RunUAT.bat BuildCookRun -verbose -nop4 
 echo:
 
 echo :: Run Android  , flavor=%AND_FLAVOR%
-echo   cmd.exe /c "chdir /d %~dp0tootbd\DevRelease\Android_%AND_FLAVOR% && Install_%TARGETNAME:~0,-6%-arm64.bat"
+echo  cmd.exe /c xcopy /E /I /H /Y "C:\UnrealEngine\Engine\Binaries\DotNET\Android\UnrealAndroidFileTool\win-x64" %~dp0Binaries\Android\win-x64
+echo  cmd.exe /c "chdir /d %~dp0Binaries\Android && Install_%TARGETNAME:~0,-6%-arm64.bat"
+echo:
+echo  cmd.exe /c "chdir /d %~dp0Binaries\Android && Push_%TARGETNAME:~0,-6%-arm64_so.bat"
+echo  cmd.exe /c "chdir /d %~dp0tootbd\DevRelease\Android_%AND_FLAVOR% && Install_%TARGETNAME:~0,-6%-arm64.bat"
 
 echo:
 
@@ -307,7 +312,6 @@ echo:
 
 if %ERRORLEVEL% NEQ 0   pause
 EXIT /b 0
-
 
 
 

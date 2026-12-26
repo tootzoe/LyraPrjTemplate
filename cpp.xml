@@ -214,8 +214,8 @@ default:
 
 
 <snippet group="C++" trigger="TEXT" id="UE_TEXT" complement="">UTF8TEXT("$TXT$")</snippet>
-<snippet group="C++" trigger="UE_LOGF" id="UE_LOGF" complement="">UE_LOGF($LogTemp$, $Warning$, UTF8TEXT("$msg$....%hs") , __func__);</snippet>
-<snippet group="C++" trigger="UE_CLOGF" id="UE_CLOGF" complement="">UE_CLOGF($Cond$ == true , $LogTemp$, Warning, UTF8TEXT("$msg$....%hs") , __func__);</snippet>
+<snippet group="C++" trigger="UE_LOGF" id="UE_LOGF" complement="">{UE_LOGF($LogTemp$, $Warning$, UTF8TEXT("$msg$....%hs") , __func__);}</snippet>
+<snippet group="C++" trigger="UE_CLOGF" id="UE_CLOGF" complement="">{UE_CLOGF($Cond$ == true , $LogTemp$, Warning, UTF8TEXT("$msg$....%hs") , __func__);}</snippet>
 <snippet group="C++" trigger="Print" id="UE_PRINT_SCR" complement="On Screen">if( GEngine ){
     GEngine->AddOnScreenDebugMessage(-1, 16.f, FColor::$Cyan$, FString::Printf(TEXT("$%hs....$") , $__func__$) );
 }</snippet>
